@@ -3,6 +3,10 @@
   // Tiene que coincidir con el nombre del Worker en Cloudflare
   "name": "to-do-list",
   "compatibility_date": "2026-12-01",
+  // Wrangler compila la app antes de publicarla, así siempre existe la carpeta dist
+  "build": {
+    "command": "npm run build"
+  },
   "assets": {
     // Carpeta que genera "npm run build"
     "directory": "./dist",
