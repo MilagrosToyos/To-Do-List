@@ -345,6 +345,14 @@ function initCalendar() {
     });
 }
 
+/* ---------- Año del footer (se actualiza solo) ---------- */
+
+function initFooterYear() {
+    const yearEl = document.getElementById("current-year");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+}
+
 initHomePage();
 initTasksPage();
 initCalendar();
+initFooterYear();
