@@ -17,16 +17,29 @@ A simple and cute to-do list to plan your day, one task at a time. ✨
 
 ## Built with
 
-- HTML, CSS and JavaScript
-- [Bootstrap 5](https://getbootstrap.com/)
+- [React](https://react.dev/) + [Vite](https://vite.dev/)
+- [React Router](https://reactrouter.com/)
 - [Font Awesome](https://fontawesome.com/)
+- Plain CSS
+- Hosted on [Cloudflare Workers](https://workers.cloudflare.com/)
 
 ## Run it locally
 
-1. Clone or download this repository.
-2. Open `index.html` in your browser.
+You need [Node.js](https://nodejs.org/) installed.
 
-No installation needed.
+```bash
+npm install
+npm run dev
+```
+
+Then open the address it shows (usually http://localhost:5173).
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the app in development mode |
+| `npm run build` | Builds the production version into `dist/` |
+| `npm run preview` | Serves the `dist/` build locally |
+| `npm run lint` | Checks the code for common mistakes |
 
 ---
 
