@@ -1,149 +1,544 @@
-html{
-    position: relative;
+/* ==========================================================
+   To Do List — Mimit productions
+   ========================================================== */
+
+:root {
+    --accent: #c026d3;
+    --accent-hover: #a21caf;
+    --accent-soft: #fae8ff;
+    --accent-ring: rgba(192, 38, 211, 0.25);
+    --danger: #e11d48;
+    --text: #3b0764;
+    --text-muted: #86719a;
+    --surface: #ffffff;
+    --surface-alt: #fdf4ff;
+    --radius-lg: 24px;
+    --radius-md: 14px;
+    --shadow: 0 24px 48px -20px rgba(112, 26, 117, 0.45);
+    --font: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    /* Bootstrap usa estas variables para los focus de inputs */
+    --bs-body-font-family: var(--font);
+    --bs-body-color: var(--text);
 }
 
-body{
-    background-color: rgb(238, 111, 217);
+[hidden] {
+    display: none !important;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
     margin: 0;
     display: flex;
     flex-direction: column;
+    font-family: var(--font);
+    color: var(--text);
+    background: linear-gradient(140deg, #f9a8d4 0%, #e879f9 55%, #c084fc 100%) fixed;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+    display: flex;
     justify-content: center;
-    max-width: 100vw;
+    padding: 28px 16px 8px;
 }
 
-header{
-    max-width: 1200px;
-    margin: auto;
-    display: flex;
+.brand {
+    display: inline-flex;
     align-items: center;
-    padding-top: 25px;
-    padding-left: 22px;
-    padding-right: 22px;
-    padding-bottom: 25px;
-    gap: 99px;
-    font-family: Arial, Helvetica, sans-serif;
+    gap: 10px;
+    padding: 8px 22px 8px 12px;
+    background: var(--surface);
+    border-radius: 999px;
+    box-shadow: 0 8px 20px -10px rgba(112, 26, 117, 0.5);
 }
 
-.little-personal{
-    display: flex;
-    background-color: white;
-    padding-left: 22px;
-    padding-right: 22px;
-    border-radius: 20px;
-    justify-content: center;
-    align-items: center;
-    gap: 13px;
-}
-
-#little-personal__img{
-    width: 35px;
-    /*border-radius: 100px;*/
-}
-
-#back-button{
-    color:black;
-}
-
-.content-text{
-    display: flex;
-    flex-direction: column;
-    padding: 12px;
-    align-items: center;
-    justify-content: top;
-    color: white;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 18px;
-}
-
-main{
-    max-width: 1200px;
-    margin: auto;
-    display: flex;
-    align-items: top;
-    justify-content: center;
-    gap: 18px;
-}
-
-.content{
-    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-    border-radius: 10px;
-    padding: 25px;
-    display: flex-box;
-    
-}
-
-a, a:hover{
-    text-decoration: none;
-    color: white;
-}
-
-#add_fst_tsk, .btnn{
-    margin: 0;
-    color: white;
-    padding: 10px 15px;
-    text-align: center;
-    text-decoration: none;
-    border-radius: 12px;
-    display: flex;
-    box-sizing: border-box;
-    background-color: rgb(210, 47, 231);
-}
-
-#add_fst_tsk:hover, .btnn{
-    background-color: rgb(202, 71, 158);
-    box-sizing: border-box;
-    transition-duration: 0.3s;
-    box-shadow: 0 5px 10px 0 rgba(109, 8, 104, 0.24);
-    border-radius: 6px;
-}
-
-.modal-content{
-    color: black;
-}
-
-.name-list-task{
-    list-style-type: none;
-    display: block;
-    align-content: center;
-    font-size: 16px;
-}
-
-footer{
-    position: fixed;
-    left: 0;
-    bottom: 0;
-    margin-bottom: 0.3em;
-}
-
-ul{
-    list-style-type: none;
-    display: flex;
-    align-content: center;
-    font-size: 16px;
-    border-radius: 10px;
-}
-
-#list-tasks{
-    list-style-type: none;
-    display: block;
-    align-content: center;
-    font-size: 16px;
-}
-
-.list-group-item{
-    background-color: transparent;
-    border-style: none;
-}
-
-.footer-ul{
-    list-style-type: none;
-    color:white;
-    font-size: 8px;
-    margin-bottom: 0;
-    gap: 15px;
-}
-
-#footer-img{
+.brand__logo {
     width: 30px;
-    border-radius: 100px;
+    height: 30px;
+}
+
+.brand__name {
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+}
+
+.brand__back {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.brand__back:hover,
+.brand__back:focus-visible {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+/* ---------- Layout ---------- */
+
+.site-main {
+    flex: 1;
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+}
+
+.site-main--center {
+    display: flex;
+    align-items: center;
+}
+
+.panel {
+    width: 100%;
+    padding: 36px 32px;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+}
+
+/* ---------- Botón principal ---------- */
+
+.btn-mimi {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--accent);
+    --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--accent-hover);
+    --bs-btn-hover-border-color: var(--accent-hover);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--accent-hover);
+    --bs-btn-active-border-color: var(--accent-hover);
+    --bs-btn-focus-shadow-rgb: 192, 38, 211;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 700;
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 18px -8px rgba(162, 28, 175, 0.7);
+    transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.btn-mimi:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 22px -10px rgba(162, 28, 175, 0.8);
+}
+
+.btn-mimi:active {
+    transform: translateY(0);
+}
+
+/* ---------- Inputs ---------- */
+
+.form-control {
+    border-radius: var(--radius-md);
+    border-color: #ead5f0;
+    color: var(--text);
+}
+
+.form-control::placeholder {
+    color: #b9a5c4;
+}
+
+.form-control:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-ring);
+}
+
+/* ---------- Inicio ---------- */
+
+.hero {
+    text-align: center;
+    padding: 48px 32px;
+}
+
+.hero__title {
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.hero__subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 28px;
+}
+
+.hero__pending {
+    display: inline-block;
+    margin-bottom: 24px;
+    padding: 6px 14px;
+    background: var(--accent-soft);
+    color: var(--accent-hover);
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.hero .btn-mimi {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto;
+    padding-inline: 28px;
+}
+
+/* ---------- Página de tareas ---------- */
+
+.panel__title {
+    font-size: 1.9rem;
+    font-weight: 800;
+    margin-bottom: 2px;
+}
+
+.panel__date {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 20px;
+}
+
+.panel__subtitle {
+    margin: 0;
+    color: var(--text-muted);
+}
+
+/* ---------- Mini calendario ---------- */
+
+.calendar-toggle {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+}
+
+.calendar-toggle:hover,
+.calendar-toggle[aria-expanded="true"],
+.calendar .icon-btn:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.calendar {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 20;
+    width: 300px;
+    max-width: calc(100vw - 48px);
+    padding: 14px 14px 12px;
+    background: var(--surface);
+    border: 1px solid #f3e3f7;
+    border-radius: 18px;
+    box-shadow: 0 22px 44px -14px rgba(112, 26, 117, 0.5);
+    transform-origin: top left;
+    animation: calendar-in 0.15s ease-out;
+}
+
+.calendar:focus {
+    outline: none;
+}
+
+@keyframes calendar-in {
+    from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+}
+
+.calendar__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.calendar__title {
+    font-weight: 800;
+}
+
+.calendar__grid {
+    width: 100%;
+    table-layout: fixed;
+    text-align: center;
+}
+
+.calendar__grid th {
+    padding: 4px 0 6px;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.calendar__grid td {
+    padding: 1px 0;
+}
+
+.calendar__day {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: default;
+}
+
+.calendar__day.is-outside {
+    color: #cdb9d8;
+    font-weight: 400;
+}
+
+.calendar__day.is-today {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 800;
+    box-shadow: 0 6px 12px -6px rgba(162, 28, 175, 0.8);
+}
+
+.calendar__today {
+    display: block;
+    margin: 6px auto 0;
+    font-size: 0.85rem;
+}
+
+.task-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.task-form .form-control {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-form .btn-mimi {
+    flex-shrink: 0;
+}
+
+.filters {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 16px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+}
+
+.filters__btn {
+    padding: 6px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.filters__btn:hover {
+    color: var(--text);
+}
+
+.filters__btn.is-active {
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: 0 2px 8px -2px rgba(112, 26, 117, 0.25);
+}
+
+.filters__btn:focus-visible,
+.icon-btn:focus-visible,
+.link-btn:focus-visible {
+    outline: 3px solid var(--accent-ring);
+    outline-offset: 2px;
+}
+
+/* ---------- Lista ---------- */
+
+.task-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 10px 12px 16px;
+    background: var(--surface-alt);
+    border-radius: var(--radius-md);
+    animation: task-in 0.2s ease-out;
+}
+
+@keyframes task-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.task-item__check {
+    flex-shrink: 0;
+    width: 1.3em;
+    height: 1.3em;
+    margin: 0;
+    border-color: #a77fbd;
+    cursor: pointer;
+}
+
+.task-item__check:checked {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+.task-item__check:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-ring);
+}
+
+.task-item__text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+    cursor: text;
+}
+
+.task-item.is-done .task-item__text {
+    color: var(--text-muted);
+    text-decoration: line-through;
+    font-weight: 400;
+}
+
+.task-item__edit {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 10px;
+}
+
+.task-item__actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 2px;
+}
+
+.task-item.is-editing .task-item__actions {
+    display: none;
+}
+
+.icon-btn {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-muted);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.icon-btn:hover {
+    background: var(--surface);
+    color: var(--accent);
+}
+
+.icon-btn--danger:hover {
+    color: var(--danger);
+}
+
+.empty-state {
+    margin: 8px 0 0;
+    padding: 28px 16px;
+    text-align: center;
+    color: var(--text-muted);
+    border: 2px dashed #ead5f0;
+    border-radius: var(--radius-md);
+}
+
+.list-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.link-btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font-weight: 700;
+    border-radius: 4px;
+}
+
+.link-btn:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    color: var(--text);
+}
+
+.site-footer__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--surface);
+    object-fit: cover;
+}
+
+.site-footer__text {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.85rem;
+    line-height: 1.3;
+}
+
+/* ---------- Celulares ---------- */
+
+@media (max-width: 480px) {
+    .site-header {
+        padding-top: 20px;
+    }
+
+    .panel {
+        padding: 28px 18px;
+    }
+
+    .hero {
+        padding: 40px 22px;
+    }
+
+    .task-form .btn-mimi span {
+        display: none;
+    }
 }
