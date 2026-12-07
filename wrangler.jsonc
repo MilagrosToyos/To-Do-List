@@ -8,5 +8,7 @@
     "directory": "./dist",
     // Cualquier dirección que no sea un archivo (ej. /tasks) carga index.html y React decide qué mostrar
     "not_found_handling": "single-page-application"
-  }
+  },
+  // Necesario para los links de prueba que Cloudflare crea en las ramas que no son main (puede quedar vacío)
+  "previews": {}
 }
