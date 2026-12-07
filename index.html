@@ -1,41 +1,18 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>To Do List</title>
-		<link rel="icon" type="image/png" href="./assets/img/w_icon_list.png">
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
-		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-		<link rel="stylesheet" href="./assets/style.css">
-	</head>
-	<body>
-		<header class="site-header">
-			<div class="brand">
-				<img class="brand__logo" src="./assets/img/w_icon_list.png" alt="">
-				<span class="brand__name">To Do List</span>
-			</div>
-		</header>
-
-		<main class="site-main site-main--center">
-			<section class="panel hero">
-				<h1 class="hero__title">What do you want to do today?</h1>
-				<p class="hero__subtitle">Plan your day, one task at a time.</p>
-				<p class="hero__pending" id="pending-count" hidden></p>
-				<a class="btn btn-mimi btn-lg" href="./pageTask.html">Start your day!</a>
-			</section>
-		</main>
-
-		<footer class="site-footer">
-			<img class="site-footer__avatar" src="./assets/img/img1.png" alt="Mimi">
-			<p class="site-footer__text">
-				<strong>Mimit productions</strong>
-				<span>&copy; <span id="current-year"></span>. All rights reserved.</span>
-			</p>
-		</footer>
-
-		<script src="./assets/script.js"></script>
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A simple and cute to-do list to plan your day, one task at a time." />
+    <title>To Do List</title>
+    <link rel="icon" type="image/png" href="/w_icon_list.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>You need to enable JavaScript to use this app.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

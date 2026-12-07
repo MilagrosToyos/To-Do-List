@@ -1,0 +1,18 @@
+// Configuración de Cloudflare Workers
+{
+  // Tiene que coincidir con el nombre del Worker en Cloudflare
+  "name": "to-do-list",
+  "compatibility_date": "2026-12-01",
+  // Wrangler compila la app antes de publicarla, así siempre existe la carpeta dist
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    // Carpeta que genera "npm run build"
+    "directory": "./dist",
+    // Cualquier dirección que no sea un archivo (ej. /tasks) carga index.html y React decide qué mostrar
+    "not_found_handling": "single-page-application"
+  },
+  // Necesario para los links de prueba que Cloudflare crea en las ramas que no son main (puede quedar vacío)
+  "previews": {}
+}
